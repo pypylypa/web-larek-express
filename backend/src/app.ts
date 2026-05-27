@@ -6,7 +6,7 @@ import mongoose from 'mongoose';
 import path from 'path';
 import productRoutes from './routes/product';
 import orderRoutes from './routes/order';
-import { notFoundHandler, errorHandler } from './middlewares/error-handler';
+import { errorHandler } from './middlewares/error-handler';
 import { errorLogger, requestLogger } from './middlewares/logger';
 
 dotenv.config();
@@ -28,7 +28,6 @@ app.use(requestLogger);
 app.use('/product', productRoutes);
 app.use('/order', orderRoutes);
 
-app.use(notFoundHandler);
 app.use(errorLogger);
 app.use(errorHandler);
 

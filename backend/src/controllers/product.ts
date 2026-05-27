@@ -26,8 +26,7 @@ export const createProduct = (
   })
   .catch((err) => {
     if (err.name === 'ValidationError') {
-      const message = Object.values(err.errors).map((e: any) => e.message).join(', ');
-      return next(new BadRequestError(message));
+      return next(new BadRequestError('Ошибка валидации данных при создании товара'));
     }
 
     if (err instanceof Error && err.message.includes('E11000')) {
