@@ -4,7 +4,7 @@ interface HttpError extends Error {
   statusCode?: number;
 }
 
- export const errorHandler = (
+export const errorHandler = (
   err: HttpError,
   _req: Request,
   res: Response,
